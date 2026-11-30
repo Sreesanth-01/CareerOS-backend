@@ -3,7 +3,7 @@ package com.project.careerOs.Integration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.lang.classfile.ClassFile.Option;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,10 +11,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.project.careerOs.dto.req.SignUpRequest;
 import com.project.careerOs.dto.res.SignUpResponse;
+import com.project.careerOs.model.User;
 import com.project.careerOs.repository.UserRepo;
 import com.project.careerOs.service.UserService;
 
-import lombok.var;
 
 @SpringBootTest 
 public class AuthIntegrationTest {
@@ -37,7 +37,7 @@ public class AuthIntegrationTest {
 
         assertEquals("Registered Successfully", response.getMessage());
 
-        var savedUser = repo.findByEmail("test@gmail.com");
+        Optional<User> savedUser = repo.findByEmail("test@gmail.com");
 
         assertTrue(savedUser.isPresent());
         assertEquals("test@gmail.com", savedUser.get().getEmail());
