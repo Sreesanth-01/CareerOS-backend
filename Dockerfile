@@ -15,6 +15,6 @@ FROM eclipse-temurin:24-jre
 
 WORKDIR /app
 
-COPY target/careerOs-0.0.1-SNAPSHOT.jar .
+COPY --from=build /app/target/*.jar app.jar
 
-ENTRYPOINT [ "java","-jar","careerOs-0.0.1-SNAPSHOT.jar" ]
+ENTRYPOINT [ "java","-jar","app.jar" ]
